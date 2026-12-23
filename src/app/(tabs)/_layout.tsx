@@ -1,47 +1,44 @@
-import { Tabs } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 
-const PRIMARY = '#6C4DF6';
+import { NativeTabs } from 'expo-router/native-tabs';
 
 export default function TabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: PRIMARY,
-        tabBarInactiveTintColor: '#8A88A3',
-        tabBarStyle: { backgroundColor: '#fff', borderTopColor: '#E8E6F4' },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-      }}
+    <NativeTabs
+  tintColor="#6C4DF6"
+  backgroundColor="#FFFFFF"
+  shadowColor="#E8E6F4"
     >
-      <Tabs.Screen
-        name="planner"
-        options={{
-          title: 'Weekplanner',
-          tabBarIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color as string} />,
-        }}
-      />
-      <Tabs.Screen
-        name="recipes"
-        options={{
-          title: 'Recepten',
-          tabBarIcon: ({ color, size }) => <Ionicons name="book-outline" size={size} color={color as string} />,
-        }}
-      />
-      <Tabs.Screen
-        name="shopping"
-        options={{
-          title: 'Boodschappen',
-          tabBarIcon: ({ color, size }) => <Ionicons name="cart-outline" size={size} color={color as string} />,
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: 'Instellingen',
-          tabBarIcon: ({ color, size }) => <Ionicons name="settings-outline" size={size} color={color as string} />,
-        }}
-      />
-    </Tabs>
+      <NativeTabs.Trigger name="planner">
+        <NativeTabs.Trigger.Label>Weekplanner</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf="calendar"
+          md="calendar_today"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="recipes">
+        <NativeTabs.Trigger.Label>Recepten</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf="book"
+          md="menu_book"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="shopping">
+        <NativeTabs.Trigger.Label>Boodschappen</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf="cart"
+          md="shopping_cart"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="settings">
+        <NativeTabs.Trigger.Label>Instellingen</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf="gearshape"
+          md="settings"
+        />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }

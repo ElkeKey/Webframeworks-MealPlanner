@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import supabase from '@/lib/supabase';
 import { Redirect } from 'expo-router';
-import { View, ActivityIndicator } from 'react-native';
+import {ActivityIndicator } from 'react-native';
 
 export default function Index() {
     const [session, setSession] = useState<any>(undefined);
